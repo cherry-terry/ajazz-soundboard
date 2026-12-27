@@ -1,0 +1,8 @@
+.DS_Store
+Thumbs.db
+*.log
+.env
+*.zip
+com.diy.soundboard.sdPlugin/plugin/log/
+evals/mixcli
+evals/mixcli.exe

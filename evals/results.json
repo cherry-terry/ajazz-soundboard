@@ -1,0 +1,150 @@
+{
+  "Default (lower to 60%)": {
+    "voice_over_sound": {
+      "value": 6.3,
+      "pass": true
+    },
+    "sound_audible": {
+      "value": 6.6,
+      "pass": true
+    },
+    "loudness_spread": {
+      "value": 0,
+      "pass": true
+    },
+    "peak": {
+      "value": -1,
+      "pass": true
+    },
+    "stop_click": {
+      "value": 0.9,
+      "pass": true
+    },
+    "voice_clean": {
+      "value": -120,
+      "pass": true
+    },
+    "duck_reaction": {
+      "value": 40,
+      "pass": true
+    },
+    "false_duck": {
+      "value": 3.7,
+      "pass": true
+    }
+  },
+  "Strong (lower to 40%)": {
+    "voice_over_sound": {
+      "value": 9.8,
+      "pass": true
+    },
+    "sound_audible": {
+      "value": 10.1,
+      "pass": true
+    },
+    "loudness_spread": {
+      "value": 0,
+      "pass": true
+    },
+    "peak": {
+      "value": -1,
+      "pass": true
+    },
+    "stop_click": {
+      "value": 0.9,
+      "pass": true
+    },
+    "voice_clean": {
+      "value": -120,
+      "pass": true
+    },
+    "duck_reaction": {
+      "value": 40,
+      "pass": true
+    },
+    "false_duck": {
+      "value": 3.7,
+      "pass": true
+    }
+  },
+  "Quiet knob (volume 40%)": {
+    "voice_over_sound": {
+      "value": 12.3,
+      "pass": true
+    },
+    "sound_audible": {
+      "value": 12.6,
+      "pass": true
+    },
+    "loudness_spread": {
+      "value": 0,
+      "pass": true
+    },
+    "peak": {
+      "value": -1,
+      "pass": true
+    },
+    "stop_click": {
+      "value": 0.9,
+      "pass": true
+    },
+    "voice_clean": {
+      "value": -120,
+      "pass": true
+    },
+    "duck_reaction": {
+      "value": 40,
+      "pass": true
+    },
+    "false_duck": {
+      "value": 3.7,
+      "pass": true
+    }
+  },
+  "Lowering off": {
+    "voice_over_sound": {
+      "value": 1.8,
+      "pass": false
+    },
+    "sound_audible": {
+      "value": 2.1,
+      "pass": true
+    },
+    "loudness_spread": {
+      "value": 0,
+      "pass": true
+    },
+    "peak": {
+      "value": -1,
+      "pass": true
+    },
+    "stop_click": {
+      "value": 0.9,
+      "pass": true
+    },
+    "voice_clean": {
+      "value": -120,
+      "pass": true
+    },
+    "duck_reaction": {
+      "value": null,
+      "pass": false
+    },
+    "false_duck": {
+      "value": 0,
+      "pass": true
+    }
+  },
+  "drift -300 ppm": {
+    "dry": 0,
+    "snr": 29.8
+  },
+  "drift 100 ppm": {
+    "dry": 0,
+    "snr": 147.8
+  },
+  "drift 300 ppm": {
+    "dry": 0,
+    "snr": 29.9
+  }
+}

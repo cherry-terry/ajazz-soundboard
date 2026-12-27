@@ -1,0 +1,103 @@
+{
+  "SDKVersion": 3,
+  "Author": "cherry-terry",
+  "Actions": [
+    {
+      "Name": "Sound",
+      "UUID": "com.diy.soundboard.sound",
+      "Icon": "static/list-sound.png",
+      "Tooltip": "Play a sound into your microphone; hold to hear it alone",
+      "States": [
+        {
+          "Image": "static/sound.png",
+          "ShowTitle": false
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "UserTitleEnabled": false,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Stop All",
+      "UUID": "com.diy.soundboard.stopall",
+      "Icon": "static/list-stopall.png",
+      "Tooltip": "Stop the sound that plays",
+      "States": [
+        {
+          "Image": "static/stopall.png",
+          "ShowTitle": false
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "UserTitleEnabled": false,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Sound Picker",
+      "UUID": "com.diy.soundboard.picker",
+      "Icon": "static/list-picker.png",
+      "Tooltip": "Knob: turn to choose a sound, press to play it",
+      "States": [
+        {
+          "Image": "static/picker.png",
+          "ShowTitle": false
+        }
+      ],
+      "Controllers": [
+        "Knob"
+      ],
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Sounds Volume",
+      "UUID": "com.diy.soundboard.volume",
+      "Icon": "static/list-volume.png",
+      "Tooltip": "Volume of the sounds, for others or for you. Knob: turn to change, press to mute",
+      "States": [
+        {
+          "Image": "static/volume.png",
+          "ShowTitle": false
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Knob"
+      ],
+      "SupportedInMultiActions": true,
+      "UserTitleEnabled": false,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    }
+  ],
+  "Name": "Soundboard",
+  "Icon": "static/plugin.png",
+  "CategoryIcon": "static/plugin.png",
+  "Category": "Soundboard",
+  "CodePathWin": "plugin/index.js",
+  "Description": "Short sounds in your microphone, together with your voice, in any game or chat. Mixes your real microphone with the sounds and sends both to the free VB-CABLE virtual microphone",
+  "Version": "1.0.0",
+  "URL": "https://github.com/cherry-terry",
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "3.10.188.226"
+  },
+  "Nodejs": {
+    "Version": "20"
+  }
+}

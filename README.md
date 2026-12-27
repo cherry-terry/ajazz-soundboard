@@ -1,0 +1,152 @@
+<div align="center">
+
+# 🎺 Soundboard
+
+**Play short sounds into your microphone from your Stream Dock. Applause, an air horn or your own jingle go into any game or voice chat, while your voice keeps working.**
+
+[![Download](https://img.shields.io/badge/⬇_Download-ZIP-2ecc71?style=for-the-badge)](https://github.com/cherry-terry/ajazz-soundboard/releases/latest)
+
+![Device](https://img.shields.io/badge/device-Ajazz_AKP03E_%7C_any_Stream_Dock-3ddc84)
+![Platform](https://img.shields.io/badge/platform-Windows_10%2F11-0078d4)
+![Needs](https://img.shields.io/badge/needs-VB--CABLE_(free)-ffd21f)
+![License](https://img.shields.io/github/license/cherry-terry/ajazz-soundboard)
+
+<img src="screenshots/keys.png" alt="Soundboard keys on the Ajazz AKP03E: sounds, countdown, stop key, sound picker and volume" width="820">
+
+</div>
+
+---
+
+## ✨ Features
+
+- 🎙️ **Your voice and the sound together**: others hear both, as if they came from one microphone.
+- 🎮 **Works in any program with a microphone setting**: games, Discord, OBS, a voice recorder.
+- 🗣️ **Sounds step back while you talk**: they drop to 60% and come back when you stop. Set 80, 60, 40 or 20%, or turn it off.
+- 👂 **Listen first**: hold a key to hear the sound alone, others hear nothing.
+- 🎛️ **Knobs**: one picks and plays a sound, others set the volume for them and for you.
+- 📊 **Even loudness**: a quiet clip and a loud one play at the same level, without distortion or clicks.
+- 🎨 **Your look**: a track number, one of 18 icons or your own picture, and any LED color.
+- 📁 **MP3, WAV and FLAC**, straight from your disk.
+- 🔌 **Finds its way back**: unplug the headset, plug it in again and the sound returns by itself.
+
+## 📦 Installation
+
+### 1. Install VB-CABLE
+
+[VB-CABLE](https://vb-audio.com/Cable/) is a free virtual microphone by VB-Audio. The plugin sends your voice and the sounds into it.
+
+1. Download it from [vb-audio.com/Cable](https://vb-audio.com/Cable/) and unpack the archive.
+2. Run `VBCABLE_Setup_x64.exe` **as administrator** and restart the PC.
+3. If Windows made the cable your default device, set your own headphones and microphone as default again in **Settings → System → Sound**.
+
+### 2. Install the plugin
+
+> [!IMPORTANT]
+> Quit Stream Dock completely, including the tray icon, before copying files.
+
+1. Download the ZIP from the [latest release](https://github.com/cherry-terry/ajazz-soundboard/releases/latest) and unpack it.
+2. Copy the `com.diy.soundboard.sdPlugin` folder to
+   `%APPDATA%\HotSpot\StreamDock\plugins\`
+3. Start Stream Dock. The actions are in the **Soundboard** category of the action list.
+
+### 3. Set it up
+
+1. Drag **Sound** onto a key and choose a file.
+2. Open **Microphone setup** in the key's settings and pick **your real microphone**. With a webcam or a second microphone connected, do not leave it on *Windows default*.
+3. In the game or voice chat, choose **CABLE Output** as the microphone (input device).
+
+To check it, open **Sound Recorder** in Windows, choose CABLE Output, record yourself while a sound plays and listen back.
+
+> [!NOTE]
+> While Stream Dock is closed, CABLE Output is silent. Switch the game back to your real microphone if you are not using the plugin.
+
+## 🎛️ Actions
+
+| Action | Where | Tap / press | Hold (0.5 s) | Turn |
+|---|---|---|---|---|
+| **Sound** | Key | Play, tap again to stop | Hear it alone | — |
+| **Stop All** | Key | Stop the sound | Same as tap | — |
+| **Sound Picker** | Knob | Play or stop the chosen sound | Hear it alone | Choose a sound |
+| **Sounds Volume** | Key, knob | Mute / unmute | Same as tap | Change the volume. Turning up unmutes |
+
+One sound plays at a time: a new one replaces the one before.
+
+A **Sound** key can also start again from the beginning on every tap, or play only while you hold it. **Sound Picker** takes the sound keys on the current page or every sound in a folder. **Sounds Volume** controls what others hear or what you hear in your headphones.
+
+### Key states
+
+| Looks like | Meaning |
+|---|---|
+| Seconds and a glowing bar | The sound is playing, this much is left |
+| **ONLY ME** | It plays in your headphones, others do not hear it |
+| **no cable** | VB-CABLE was not found, so sounds play only in your headphones |
+| Red microphone in the corner | Your microphone was not found. Others hear the sounds but not your voice |
+| **NO FILE** | The file was moved or deleted, choose it again |
+| **BAD FILE** | The file is not MP3, WAV or FLAC, or is damaged |
+
+## ⚙️ Settings
+
+<img src="screenshots/settings.png" alt="Settings of the Sound, Sound Picker and Sounds Volume actions" width="820">
+
+**Microphone setup** is shared by all Soundboard keys:
+
+| Setting | |
+|---|---|
+| My microphone | Your real microphone |
+| My headphones | Where you hear the sounds yourself |
+| Virtual cable | *Automatic* finds VB-CABLE |
+| Lower sounds while I talk | On by default, down to 60% |
+| Play sounds in my headphones too | On by default |
+
+The setup is saved in Stream Dock, with a backup in `%USERPROFILE%\.soundboard-streamdock.json`.
+
+## 🔧 How it works
+
+```
+your microphone ──┐
+                  ├─► sbhelper.exe ─► CABLE Input ═ CABLE Output ─► game, Discord
+sound file ───────┘         └─► your headphones (the sound only)
+```
+
+`bin\sbhelper.exe` mixes the two through the standard Windows audio interface (WASAPI). It starts and stops with the plugin and opens your microphone only while VB-CABLE is there. Nothing is recorded or sent over the internet. The plugin does not touch the game and never presses its keys.
+
+<details>
+<summary><b>Building the helper</b></summary>
+
+Source: `source/sbhelper.cpp`, `source/mixcore.h`
+
+```bash
+pip install ziglang
+cd source
+python -m ziglang c++ -target x86_64-windows-gnu -O2 -std=c++17 sbhelper.cpp -o sbhelper.exe -s
+```
+
+`tests/` runs the plugin without a device. `evals/` measures the mixer: voice over sound, loudness, peaks, clicks and reaction time.
+
+</details>
+
+## 🛠️ Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| Others hear nothing | Choose **CABLE Output** as the microphone in the game or chat, not CABLE Input. |
+| Others hear sounds but not my voice | Pick your real microphone in **Microphone setup**. |
+| The voice comes from the webcam | Same: pick the right microphone instead of *Windows default*. |
+| The game has no microphone setting | Make CABLE Output the default input in Windows while you play, and pick your real microphone in **Microphone setup**. |
+| Push to talk | Hold the game's talk key while the sound plays. |
+| Discord cuts the sounds | Turn off noise suppression (Krisp) in **User Settings → Voice & Video**. It removes everything that is not a voice. |
+| No Soundboard category in Stream Dock | The `com.diy.soundboard.sdPlugin` folder must lie directly in `plugins`, not in one more folder. Then restart Stream Dock. |
+| Keys show `…` | The helper didn't start. Your antivirus may have blocked `sbhelper.exe`: add the plugin folder to its exclusions. |
+
+Plugin log: `com.diy.soundboard.sdPlugin\plugin\log\plugin.log`
+
+> [!WARNING]
+> Games and servers have their own rules about sounds in voice chat and about third-party programs. Check them before you use a soundboard there. You use it at your own risk.
+
+No sounds ship with the plugin. Use files you have the right to play. Files longer than 2 minutes are cut at 2 minutes.
+
+## 📄 License
+
+[MIT](LICENSE). Not affiliated with Ajazz or VB-Audio.
+
+[VB-CABLE](https://vb-audio.com/Cable/) is donationware by VB-Audio and is installed separately. The plugin includes [miniaudio](https://miniaud.io) (public domain / MIT-0) and [ws](https://github.com/websockets/ws) (MIT).
