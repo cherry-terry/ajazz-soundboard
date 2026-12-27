@@ -1,5 +1,5 @@
 // Soundboard mixer core: voice + short sounds -> one microphone signal.
-// Mono float at 48 kHz, streaming, no allocation in process(). No Windows code here, so the evals run it as is.
+// Mono float at 48 kHz, streaming, no allocation in process().
 #pragma once
 #include <algorithm>
 #include <cmath>

@@ -121,8 +121,6 @@ cd source
 python -m ziglang c++ -target x86_64-windows-gnu -O2 -std=c++17 sbhelper.cpp -o sbhelper.exe -s
 ```
 
-`tests/` runs the plugin without a device. `evals/` measures the mixer: voice over sound, loudness, peaks, clicks and reaction time.
-
 </details>
 
 ## 🛠️ Troubleshooting

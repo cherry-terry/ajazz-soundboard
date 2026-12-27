@@ -4,5 +4,3 @@ Thumbs.db
 .env
 *.zip
 com.diy.soundboard.sdPlugin/plugin/log/
-evals/mixcli
-evals/mixcli.exe
