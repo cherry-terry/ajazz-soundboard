@@ -110,19 +110,6 @@ sound file ───────┘         └─► your headphones (the sound
 
 `bin\sbhelper.exe` mixes the two through the standard Windows audio interface (WASAPI). It starts and stops with the plugin and opens your microphone only while VB-CABLE is there. Nothing is recorded or sent over the internet. The plugin does not touch the game and never presses its keys.
 
-<details>
-<summary><b>Building the helper</b></summary>
-
-Source: `source/sbhelper.cpp`, `source/mixcore.h`
-
-```bash
-pip install ziglang
-cd source
-python -m ziglang c++ -target x86_64-windows-gnu -O2 -std=c++17 sbhelper.cpp -o sbhelper.exe -s
-```
-
-</details>
-
 ## 🛠️ Troubleshooting
 
 | Problem | Fix |
