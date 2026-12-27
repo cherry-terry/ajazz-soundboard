@@ -1,5 +1,7 @@
 <div align="center">
 
+![Soundboard for Ajazz AKP03E and Stream Dock: play sounds into your mic while you talk](screenshots/soundboard-social-banner.jpg)
+
 # 🎺 Soundboard
 
 **Play short sounds into your microphone from your Stream Dock. Applause, an air horn or your own jingle go into any game or voice chat, while your voice keeps working.**
