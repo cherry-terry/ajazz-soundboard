@@ -7,10 +7,12 @@
 **Play short sounds into your microphone from your Stream Dock. Applause, an air horn or your own jingle go into any game or voice chat, while your voice keeps working.**
 
 [![Download](https://img.shields.io/badge/⬇_Download-ZIP-2ecc71?style=for-the-badge)](https://github.com/cherry-terry/ajazz-soundboard/releases/latest)
+[![Live demo](https://img.shields.io/badge/▶_Live_demo-deck.k10pixel.com-f3fe39?style=for-the-badge)](https://deck.k10pixel.com/?app=soundboard)
 
 ![Device](https://img.shields.io/badge/device-Ajazz_AKP03E_%7C_any_Stream_Dock-3ddc84)
 ![Platform](https://img.shields.io/badge/platform-Windows_10%2F11-0078d4)
 ![Needs](https://img.shields.io/badge/needs-VB--CABLE_(free)-ffd21f)
+![Elgato](https://img.shields.io/badge/Elgato_Stream_Deck-coming_soon-f3fe39)
 ![License](https://img.shields.io/github/license/cherry-terry/ajazz-soundboard)
 
 <img src="screenshots/keys.png" alt="Soundboard keys on the Ajazz AKP03E: sounds, countdown, stop key, sound picker and volume" width="820">
@@ -131,6 +133,10 @@ Plugin log: `com.diy.soundboard.sdPlugin\plugin\log\plugin.log`
 > Games and servers have their own rules about sounds in voice chat and about third-party programs. Check them before you use a soundboard there. You use it at your own risk.
 
 No sounds ship with the plugin. Use files you have the right to play. Files longer than 2 minutes are cut at 2 minutes.
+
+## 🌐 More plugins
+
+Try this plugin in the browser and see the others at [deck.k10pixel.com](https://deck.k10pixel.com/). A version for Elgato Stream Deck is coming soon.
 
 ## 📄 License
 
