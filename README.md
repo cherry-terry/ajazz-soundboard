@@ -12,7 +12,7 @@
 ![Device](https://img.shields.io/badge/device-Ajazz_AKP03E_%7C_any_Stream_Dock-3ddc84)
 ![Platform](https://img.shields.io/badge/platform-Windows_10%2F11-0078d4)
 ![Needs](https://img.shields.io/badge/needs-VB--CABLE_(free)-ffd21f)
-![Elgato](https://img.shields.io/badge/Elgato_Stream_Deck-coming_soon-f3fe39)
+[![Elgato](https://img.shields.io/badge/Elgato_Stream_Deck-beta-f3fe39)](elgato)
 ![License](https://img.shields.io/github/license/cherry-terry/ajazz-soundboard)
 
 <img src="screenshots/keys.png" alt="Soundboard keys on the Ajazz AKP03E: sounds, countdown, stop key, sound picker and volume" width="820">
@@ -136,7 +136,7 @@ No sounds ship with the plugin. Use files you have the right to play. Files long
 
 ## 🌐 More plugins
 
-Try this plugin in the browser and see the others at [deck.k10pixel.com](https://deck.k10pixel.com/). A version for Elgato Stream Deck is coming soon.
+Try this plugin in the browser and see the others at [deck.k10pixel.com](https://deck.k10pixel.com/). A beta version for Elgato Stream Deck is in the [elgato](elgato) folder, not tested on a real device yet.
 
 ## 📄 License
 

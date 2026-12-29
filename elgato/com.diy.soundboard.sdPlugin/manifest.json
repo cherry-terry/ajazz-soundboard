@@ -1,0 +1,124 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.diy.soundboard",
+  "Name": "Soundboard",
+  "Version": "1.0.0.0",
+  "Author": "cherry-terry",
+  "Description": "Short sounds in your microphone, together with your voice, in any game or chat. Mixes your real microphone with the sounds and sends both to the free VB-CABLE virtual microphone. Beta for Elgato Stream Deck.",
+  "URL": "https://deck.k10pixel.com/?app=soundboard",
+  "Icon": "static/plugin",
+  "Category": "Soundboard",
+  "CategoryIcon": "static/category",
+  "CodePath": "plugin/index.js",
+  "SDKVersion": 2,
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Nodejs": {
+    "Version": "24"
+  },
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Actions": [
+    {
+      "Name": "Sound",
+      "UUID": "com.diy.soundboard.sound",
+      "Icon": "static/list-sound",
+      "Tooltip": "Play a sound into your microphone; hold to hear it alone",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "static/key-sound",
+          "ShowTitle": false
+        }
+      ],
+      "SupportedInMultiActions": true,
+      "UserTitleEnabled": false,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Stop All",
+      "UUID": "com.diy.soundboard.stopall",
+      "Icon": "static/list-stopall",
+      "Tooltip": "Stop the sound that plays",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "static/key-stopall",
+          "ShowTitle": false
+        }
+      ],
+      "SupportedInMultiActions": true,
+      "UserTitleEnabled": false,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Sound Picker",
+      "UUID": "com.diy.soundboard.picker",
+      "Icon": "static/list-picker",
+      "Tooltip": "Dial: turn to choose a sound, press to play it",
+      "Controllers": [
+        "Encoder"
+      ],
+      "Encoder": {
+        "Icon": "static/list-picker",
+        "layout": "layouts/strip.json",
+        "TriggerDescription": {
+          "Rotate": "Choose sound",
+          "Push": "Play or stop",
+          "Touch": "Play or stop",
+          "LongTouch": "Hear it alone"
+        }
+      },
+      "States": [
+        {
+          "Image": "static/key-picker",
+          "ShowTitle": false
+        }
+      ],
+      "SupportedInMultiActions": false,
+      "UserTitleEnabled": false,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "Name": "Sounds Volume",
+      "UUID": "com.diy.soundboard.volume",
+      "Icon": "static/list-volume",
+      "Tooltip": "Volume of the sounds, for others or for you. Dial: turn to change, press to mute",
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "Icon": "static/list-volume",
+        "layout": "layouts/strip.json",
+        "TriggerDescription": {
+          "Rotate": "Volume",
+          "Push": "Mute",
+          "Touch": "Mute"
+        }
+      },
+      "States": [
+        {
+          "Image": "static/key-volume",
+          "ShowTitle": false
+        }
+      ],
+      "SupportedInMultiActions": true,
+      "UserTitleEnabled": false,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    }
+  ]
+}

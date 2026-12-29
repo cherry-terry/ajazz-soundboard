@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --text:#d6d6d6; --sub:#a0a0a0; --field:#3a3a3a; --line:#4a4a4a; --accent:#4ea1ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:10px 12px 18px; font:12px/1.45 "Segoe UI", Arial, sans-serif; color:var(--text); background:transparent; }
+  h2 { margin:0; font-size:13px; font-weight:600; }
+  .sub { color:var(--sub); font-size:11px; margin:1px 0 10px; }
+  label.f, .f { display:block; color:var(--sub); margin:10px 0 4px; }
+  select, input[type=text] { width:100%; height:26px; padding:0 6px; color:var(--text); background:var(--field); border:1px solid var(--line); border-radius:4px; font:inherit; }
+  .check { display:flex; align-items:center; gap:6px; margin-top:10px; }
+  .hint { color:var(--sub); font-size:11px; margin:8px 0 0; }
+  .warn { color:#ffcf6b; font-size:11px; margin:6px 0 0; }
+  .btn { display:flex; align-items:center; justify-content:center; width:100%; height:28px; padding:0 8px; color:var(--text); background:transparent; border:1px solid var(--line); border-radius:4px; font:inherit; cursor:pointer; }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#06223d; font-weight:600; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:6px; }
+  input[type=file] { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
+  .icons { display:grid; grid-template-columns:repeat(7, 1fr); gap:4px; }
+  .icons button { padding:0; border:2px solid transparent; border-radius:7px; background:none; cursor:pointer; line-height:0; }
+  .icons button[aria-pressed=true] { border-color:var(--accent); }
+  .icons svg { width:100%; height:auto; display:block; }
+  .look { display:grid; grid-template-columns:96px 1fr; gap:12px; margin-top:12px; }
+  .preview svg { width:96px; height:96px; display:block; }
+  .sw { display:flex; flex-wrap:wrap; gap:5px; }
+  .sw button { width:20px; height:20px; padding:0; border-radius:50%; border:2px solid transparent; cursor:pointer; }
+  .sw button[aria-pressed=true] { border-color:#fff; }
+  .sw input[type=color] { width:20px; height:20px; padding:0; border:1px solid var(--line); border-radius:50%; background:none; cursor:pointer; }
+  details { margin-top:16px; border-top:1px solid var(--line); padding-top:10px; }
+  summary { cursor:pointer; font-weight:600; }
+  .dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin:0 5px 0 2px; }
+  .box { border:1px solid var(--line); border-radius:5px; padding:8px 10px; margin-top:12px; }
+  .box p { margin:4px 0 0; color:var(--sub); font-size:11px; }
+  button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, input[type=file]:focus-visible + .btn { outline:2px solid var(--accent); outline-offset:1px; }
+  .foot { margin-top:18px; padding-top:8px; border-top:1px solid var(--line); color:var(--sub); font-size:11px; display:flex; justify-content:space-between; }
+  .foot a { color:var(--sub); text-decoration:none; }
+  .foot a:hover { color:var(--text); text-decoration:underline; }
+  [hidden] { display:none !important; }
+</style>
+<style>html{background:#2d2d2d}</style>
+</head>
+<body>
+<p class="warn" id="noHelper" hidden>The audio helper is not running. Check plugin/log/plugin.log; it works on Windows only.</p>
+
+<section data-for="sound">
+  <h2>Sound</h2>
+  <p class="sub">Tap to play into your mic. Hold to hear it alone.</p>
+  <input type="file" id="pick" accept=".mp3,.wav,.flac">
+  <label class="btn primary" for="pick" id="pickText">Choose a sound…</label>
+  <label class="f" for="file">File on this PC (MP3, WAV, FLAC)</label>
+  <input type="text" id="file" spellcheck="false" placeholder="C:\Sounds\applause.mp3">
+  <p class="warn" id="fileWarn" hidden></p>
+  <button class="btn" id="listen" type="button" style="margin-top:6px">Listen (only you hear it)</button>
+  <label class="f" for="name">Name on key</label>
+  <input type="text" id="name" maxlength="13">
+  <label class="f" for="mode">When pressed</label>
+  <select id="mode"><option value="toggle">Play / Stop</option><option value="restart">Start again from the beginning</option><option value="hold">Play while held</option></select>
+  <label class="f" for="volume">Volume of this sound</label>
+  <select id="volume"><option value="50">50%</option><option value="75">75%</option><option value="100">100%</option><option value="150">150%</option></select>
+  <span class="f">Icon</span>
+  <div class="icons" id="icons"></div>
+  <input type="file" id="own" accept="image/png,image/jpeg">
+  <label class="btn" for="own" style="margin-top:6px">Your own picture (PNG, JPG)…</label>
+</section>
+
+<section data-for="stopall">
+  <h2>Stop All</h2>
+  <p class="sub">Tap to stop the sound that plays. The LED is lit while something plays.</p>
+</section>
+
+<section data-for="picker">
+  <h2>Sound Picker</h2>
+  <p class="sub">Turn to choose, press to play, hold the dial to hear it alone.</p>
+  <label class="f" for="source">Sounds from</label>
+  <select id="source"><option value="keys">Sound keys on this page</option><option value="folder">A folder</option></select>
+  <div id="folderBox">
+    <input type="file" id="pickFolder" accept=".mp3,.wav,.flac">
+    <label class="btn" for="pickFolder" style="margin-top:8px">Choose any sound in the folder…</label>
+    <label class="f" for="folder">Folder</label>
+    <input type="text" id="folder" spellcheck="false" placeholder="C:\Sounds">
+    <p class="hint" id="folderInfo"></p>
+  </div>
+</section>
+
+<section data-for="volume">
+  <h2>Sounds Volume</h2>
+  <p class="sub">Dial: turn to change, press to mute. Key: tap to mute.</p>
+  <label class="f" for="target">Controls</label>
+  <select id="target"><option value="others">What others hear</option><option value="ears">What I hear</option></select>
+  <label class="f" for="step">Step per dial click</label>
+  <select id="step"><option value="2">2%</option><option value="5">5%</option><option value="10">10%</option></select>
+</section>
+
+<div class="look">
+  <div class="preview" id="preview"></div>
+  <div data-for="sound picker"><span class="f" style="margin-top:0">LED color</span><div class="sw" id="color"></div></div>
+</div>
+
+<details id="setup">
+  <summary><span class="dot" id="dot"></span>Microphone setup</summary>
+  <p class="hint">One setup for all Soundboard keys.</p>
+  <div class="box" id="cableBox">
+    <b id="cableTitle"></b>
+    <p id="cableText"></p>
+    <button class="btn primary" id="getCable" type="button" style="margin-top:8px">Get VB-CABLE (free)</button>
+  </div>
+  <label class="f" for="mic">My microphone</label>
+  <select id="mic"></select>
+  <label class="f" for="ears">My headphones</label>
+  <select id="ears"></select>
+  <label class="f" for="cable">Virtual cable</label>
+  <select id="cable"></select>
+  <label class="check"><input type="checkbox" id="duck"> Lower sounds while I talk</label>
+  <label class="f" for="duckTo">Lower to</label>
+  <select id="duckTo"><option value="80">80%</option><option value="60">60%</option><option value="40">40%</option><option value="20">20%</option></select>
+  <label class="check"><input type="checkbox" id="hear"> Play sounds in my headphones too</label>
+  <p class="hint">Push to talk in the game? Hold that key while the sound plays.</p>
+</details>
+
+<footer class="foot">
+  <span>&copy; 2026 cherry-terry</span>
+  <a href="#" id="gh">github.com/cherry-terry</a>
+</footer>
+
+<script src="../plugin/render.js"></script>
+<script src="../plugin/sounds.js"></script>
+<script>
+const R = window.SBRender;
+const DEFAULTS = {
+  sound: { file:'', name:'', icon:'', number:0, color:'#3ddc5a', mode:'toggle', volume:100 },
+  stopall: {},
+  picker: { source:'keys', folder:'', color:'#4ea1ff' },
+  volume: { target:'others', step:5 },
+};
+const $ = id => document.getElementById(id);
+let ws, uuid, action, kind, settings = {};
+let st = { helperOk:true, global:{ mic:'auto', ears:'auto', cable:'auto', duck:true, duckTo:60, hear:true, vol:80, mon:50 }, audio:null, number:0, error:'', folderCount:0 };
+let opened = false;
+
+function connectElgatoStreamDeckSocket(port, inUUID, registerEvent, info, actionInfo) {
+  uuid = inUUID;
+  try { const a = JSON.parse(actionInfo); action = a.action; settings = (a.payload && a.payload.settings) || {}; } catch (_) {}
+  kind = (action || '').split('.').pop();
+  settings = Object.assign({}, DEFAULTS[kind] || {}, settings);
+  document.querySelectorAll('[data-for]').forEach(el => { el.hidden = !el.dataset.for.split(' ').includes(kind); });
+  ws = new WebSocket('ws://127.0.0.1:' + port);
+  ws.onopen = () => { ws.send(JSON.stringify({ event: registerEvent, uuid })); toPlugin({ type:'hello' }); };
+  ws.onmessage = e => {
+    const m = JSON.parse(e.data);
+    if (m.event === 'didReceiveSettings' && m.payload) { settings = Object.assign({}, DEFAULTS[kind] || {}, m.payload.settings || {}); render(); }
+    if (m.event === 'sendToPropertyInspector' && m.payload && m.payload.type === 'state') { st = m.payload; if (!settings.number) settings.number = st.number; render(); }
+  };
+  render();
+}
+const connectSocket = connectElgatoStreamDeckSocket;
+const emit = o => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(o)); };
+const toPlugin = payload => emit({ event:'sendToPlugin', action, context:uuid, payload });
+const openUrl = url => emit({ event:'openUrl', payload:{ url } });
+function save(patch) {
+  Object.assign(settings, patch);
+  emit({ event:'setSettings', context:uuid, payload:settings });
+  toPlugin({ type:'settings', settings });
+  render();
+}
+const setGlobal = patch => { Object.assign(st.global, patch); toPlugin({ type:'global', patch }); render(); };
+
+// Stream Deck gives the file name as a URL-encoded full path (C%3a%5csounds%5chorn.mp3)
+function filePath(f) {
+  let raw = (f && (f.path || f.name)) || '';
+  try { raw = decodeURIComponent(raw); } catch (_) {}
+  return raw.replace(/^file:\/+/i, '');
+}
+const fullPath = p => /[\\/]/.test(p);
+const base = p => String(p || '').split(/[\\/]/).pop();
+const stem = p => base(p).replace(/\.[^.]*$/, '');
+const cleanPath = v => v.trim().replace(/^"(.*)"$/, '$1'); // "Copy as path" in Windows adds quotes
+let noPath = false;
+function onPick(input, done) {
+  input.onchange = () => {
+    const p = filePath(input.files && input.files[0]);
+    input.value = '';
+    if (!p) return;
+    noPath = !fullPath(p);
+    if (noPath) render(); else done(p);
+  };
+}
+onPick($('pick'), p => save({ file:p }));
+onPick($('pickFolder'), p => save({ folder:p.replace(/[\\/][^\\/]*$/, '') }));
+$('file').onchange = () => { noPath = false; save({ file:cleanPath($('file').value) }); };
+$('folder').onchange = () => { noPath = false; save({ folder:cleanPath($('folder').value) }); };
+$('listen').onclick = () => toPlugin({ type:'listen' });
+$('name').oninput = () => save({ name:$('name').value });
+for (const id of ['mode', 'source', 'target']) $(id).onchange = () => save({ [id]:$(id).value });
+for (const id of ['volume', 'step']) $(id).onchange = () => save({ [id]:+$(id).value });
+for (const id of ['mic', 'ears', 'cable']) $(id).onchange = () => setGlobal({ [id]:$(id).value });
+for (const id of ['duck', 'hear']) $(id).onchange = () => setGlobal({ [id]:$(id).checked });
+$('duckTo').onchange = () => setGlobal({ duckTo:+$('duckTo').value });
+$('getCable').onclick = () => openUrl('https://vb-audio.com/Cable/');
+$('gh').onclick = e => { e.preventDefault(); openUrl('https://github.com/cherry-terry'); };
+
+// The user's picture is cut to a square and kept small, because it is stored in the key's settings.
+$('own').onchange = () => {
+  const f = $('own').files[0]; $('own').value = '';
+  if (!f) return;
+  const img = new Image(), url = URL.createObjectURL(f);
+  img.onload = () => {
+    const c = document.createElement('canvas'), n = c.width = c.height = 128, k = Math.min(img.width, img.height);
+    c.getContext('2d').drawImage(img, (img.width - k) / 2, (img.height - k) / 2, k, k, 0, 0, n, n);
+    URL.revokeObjectURL(url);
+    save({ icon: c.toDataURL(/png/i.test(f.type) ? 'image/png' : 'image/jpeg', 0.9) });
+  };
+  img.onerror = () => URL.revokeObjectURL(url);
+  img.src = url;
+};
+
+function swatches() {
+  const box = $('color'), cur = (settings.color || '').toLowerCase();
+  box.innerHTML = '';
+  let known = false;
+  for (const [hex, name] of R.LED_COLORS) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.style.background = hex; b.title = name; b.setAttribute('aria-label', name);
+    b.setAttribute('aria-pressed', hex === cur); if (hex === cur) known = true;
+    b.onclick = () => save({ color:hex });
+    box.appendChild(b);
+  }
+  const c = document.createElement('input');
+  c.type = 'color'; c.title = 'Custom color'; c.setAttribute('aria-label', 'Custom color'); c.value = cur || '#3ddc5a';
+  if (!known) c.style.outline = '2px solid #fff';
+  c.onchange = () => save({ color:c.value });
+  box.appendChild(c);
+}
+const trackIcon = () => 'track:' + (settings.number || 1);
+let iconsFor = null;
+function iconGrid() {
+  const own = /^data:/.test(settings.icon || '') ? settings.icon : '', key = [settings.icon, settings.number].join();
+  if (iconsFor === key) return; // rebuilding would lose the keyboard focus
+  iconsFor = key;
+  const box = $('icons'), refocus = box.contains(document.activeElement);
+  box.innerHTML = '';
+  for (const id of ['', ...(own ? [own] : []), ...R.PACK]) {
+    const b = document.createElement('button'), name = !id ? 'Track number' : id === own ? 'Your picture' : R.ICONS[id].name;
+    b.type = 'button'; b.title = name; b.setAttribute('aria-label', name); b.setAttribute('aria-pressed', id === (settings.icon || ''));
+    b.innerHTML = R.key({ icon:id || trackIcon(), color:'#0a0a0a' });
+    b.onclick = () => save({ icon:id });
+    box.appendChild(b);
+    if (refocus && id === (settings.icon || '')) b.focus();
+  }
+}
+function fill(sel, list, value, auto) {
+  sel.innerHTML = '';
+  sel.add(new Option(auto, 'auto'));
+  for (const n of list) sel.add(new Option(n, n));
+  if (value !== 'auto' && !list.includes(value)) sel.add(new Option(value + ' (disconnected)', value));
+  sel.value = value;
+}
+const setText = (id, v) => { if (document.activeElement !== $(id)) $(id).value = v; };
+
+function render() {
+  $('noHelper').hidden = st.helperOk !== false;
+  const g = st.global, a = st.audio;
+  if (kind === 'sound') {
+    $('pickText').textContent = settings.file ? base(settings.file) + ' (change…)' : 'Choose a sound…';
+    setText('file', settings.file); setText('name', settings.name);
+    $('name').placeholder = settings.file ? stem(settings.file).slice(0, 13) : 'Track ' + (settings.number || 1);
+    $('mode').value = settings.mode; $('volume').value = settings.volume;
+    const why = noPath ? 'Stream Deck did not share the full path. In Explorer, right-click the file, choose Copy as path and paste it above.'
+      : st.error === 'missing' && settings.file ? 'This file is not there any more. Choose it again.'
+      : st.error === 'format' ? 'This file cannot be played. Use MP3, WAV or FLAC.' : '';
+    $('fileWarn').textContent = why; $('fileWarn').hidden = !why;
+    $('listen').disabled = !settings.file;
+    iconGrid();
+    $('preview').innerHTML = R.key({ icon:settings.icon || trackIcon(), label:settings.name || (settings.file ? stem(settings.file) : 'Track ' + (settings.number || 1)), color:settings.color, active:true });
+  }
+  if (kind === 'stopall') $('preview').innerHTML = R.key({ icon:'stop', label:'Stop All', color:'#ff3b30', active:true });
+  if (kind === 'picker') {
+    $('source').value = settings.source; $('folderBox').hidden = settings.source !== 'folder';
+    setText('folder', settings.folder);
+    $('folderInfo').textContent = noPath ? 'Stream Deck did not share the full path. Paste the folder path above.'
+      : !settings.folder ? 'MP3, WAV and FLAC files from this folder appear on the dial.' : st.folderCount + (st.folderCount === 1 ? ' sound' : ' sounds') + ' in this folder.';
+    $('preview').innerHTML = R.key({ icon:'note', label:'Applause', caption:'1 of 8', color:settings.color, active:true });
+  }
+  if (kind === 'volume') {
+    $('target').value = settings.target; $('step').value = settings.step;
+    const ears = settings.target === 'ears';
+    $('preview').innerHTML = R.metric({ icon:ears ? 'headphones' : 'speakerSound', value:ears ? g.mon : g.vol, caption:ears ? 'My ears' : 'Sounds', color:ears ? '#4ea1ff' : '#3ddc5a' });
+  }
+  if (settings.color) swatches();
+
+  if (!a) return;
+  const cable = a.cable.ok, ok = cable && a.mic.ok;
+  $('dot').style.background = ok ? '#3ddc5a' : '#ffcf6b';
+  if (!ok && !opened) { opened = true; $('setup').open = true; } // something is missing: show it once
+  $('cableTitle').textContent = cable ? 'Virtual mic is ready' : 'VB-CABLE is not installed';
+  $('cableText').textContent = cable
+    ? 'Pick "CABLE Output" as the microphone in your game or chat.' + (a.mic.ok ? '' : ' Your own microphone was not found, so others hear only the sounds.')
+    : 'It is a free virtual microphone by VB-Audio. Install it as administrator, restart the PC, then pick "CABLE Output" as the microphone in your game. Until then sounds play only in your headphones.';
+  $('getCable').hidden = cable;
+  fill($('mic'), a.capture.filter(n => !/^CABLE Output/.test(n)), g.mic, 'Windows default');
+  fill($('ears'), a.playback.filter(n => !/^CABLE Input/.test(n)), g.ears, 'Windows default');
+  fill($('cable'), a.playback, g.cable, 'Automatic (VB-CABLE)');
+  $('duck').checked = g.duck; $('hear').checked = g.hear; $('duckTo').value = g.duckTo; $('duckTo').disabled = !g.duck;
+}
+</script>
+</body>
+</html>
