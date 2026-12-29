@@ -10,6 +10,7 @@ Works with Ajazz AKP03E and Stream Dock. There is also a [version for Elgato Str
 
 [![Download](https://img.shields.io/badge/⬇_Download-ZIP-2ecc71?style=for-the-badge)](https://github.com/cherry-terry/ajazz-soundboard/releases/latest)
 [![Live demo](https://img.shields.io/badge/▶_Live_demo-deck.k10pixel.com-f3fe39?style=for-the-badge)](https://deck.k10pixel.com/?app=soundboard)
+[![Downloads](https://img.shields.io/github/downloads/cherry-terry/ajazz-soundboard/total?style=for-the-badge&label=downloads&color=2ecc71)](https://github.com/cherry-terry/ajazz-soundboard/releases)
 
 ![Device](https://img.shields.io/badge/device-Ajazz_AKP03E_%7C_any_Stream_Dock-3ddc84)
 ![Platform](https://img.shields.io/badge/platform-Windows_10%2F11-0078d4)
@@ -59,7 +60,7 @@ Works with Ajazz AKP03E and Stream Dock. There is also a [version for Elgato Str
 
 #### Elgato Stream Deck (beta)
 
-1. Download [com.diy.soundboard.streamDeckPlugin](https://github.com/cherry-terry/ajazz-soundboard/raw/main/elgato/com.diy.soundboard.streamDeckPlugin).
+1. Download [com.diy.soundboard.streamDeckPlugin](https://github.com/cherry-terry/ajazz-soundboard/releases/latest/download/com.diy.soundboard.streamDeckPlugin).
 2. Double-click the file and confirm the installation in the Stream Deck app.
 3. Drag actions from the **Soundboard** category onto your keys, or onto the dials of a Stream Deck +.
 

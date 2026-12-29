@@ -4,7 +4,7 @@
 
 ## Install
 
-1. Download [com.diy.soundboard.streamDeckPlugin](https://github.com/cherry-terry/ajazz-soundboard/raw/main/elgato/com.diy.soundboard.streamDeckPlugin).
+1. Download [com.diy.soundboard.streamDeckPlugin](https://github.com/cherry-terry/ajazz-soundboard/releases/latest/download/com.diy.soundboard.streamDeckPlugin).
 2. Double-click the file and confirm the installation in the Stream Deck app.
 
 Needs Windows and the Stream Deck app 7.1 or newer.
