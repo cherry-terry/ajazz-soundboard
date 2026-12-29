@@ -9,6 +9,12 @@
 
 Needs Windows and the Stream Deck app 7.1 or newer.
 
+## Touch strip
+
+**Stream Deck +** shows every dial on the touch strip. Turn a dial to choose a sound or change the volume. Press it, or tap the strip, to play or mute.
+
+<img src="../screenshots/elgato-touch-strip.png" alt="Touch strip of Stream Deck +: chosen sound, countdown, volume and mute" width="820">
+
 ## Notes
 
 - Sounds in your microphone need VB-CABLE, see the [main README](../README.md#1-install-vb-cable).

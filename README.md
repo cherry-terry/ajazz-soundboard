@@ -65,6 +65,10 @@ Works with Ajazz AKP03E and Stream Dock. There is also a [version for Elgato Str
 
 Needs Windows and the Stream Deck app 7.1 or newer. Not tested on a real Elgato device yet: if something does not work, please open an issue.
 
+**Stream Deck +** shows every dial on the touch strip. Turn a dial to choose a sound or change the volume. Press it, or tap the strip, to play or mute.
+
+<img src="screenshots/elgato-touch-strip.png" alt="Touch strip of Stream Deck +: chosen sound, countdown, volume and mute" width="820">
+
 ### 3. Set it up
 
 1. Drag **Sound** onto a key and choose a file.
