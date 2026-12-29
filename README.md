@@ -6,6 +6,8 @@
 
 **Play short sounds into your microphone from your Stream Dock. Applause, an air horn or your own jingle go into any game or voice chat, while your voice keeps working.**
 
+Works with Ajazz AKP03E and Stream Dock. There is also a [version for Elgato Stream Deck](elgato), in beta.
+
 [![Download](https://img.shields.io/badge/⬇_Download-ZIP-2ecc71?style=for-the-badge)](https://github.com/cherry-terry/ajazz-soundboard/releases/latest)
 [![Live demo](https://img.shields.io/badge/▶_Live_demo-deck.k10pixel.com-f3fe39?style=for-the-badge)](https://deck.k10pixel.com/?app=soundboard)
 
