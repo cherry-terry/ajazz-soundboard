@@ -47,6 +47,8 @@ Works with Ajazz AKP03E and Stream Dock. There is also a [version for Elgato Str
 
 ### 2. Install the plugin
 
+#### Ajazz and other Stream Dock devices
+
 > [!IMPORTANT]
 > Quit Stream Dock completely, including the tray icon, before copying files.
 
@@ -54,6 +56,14 @@ Works with Ajazz AKP03E and Stream Dock. There is also a [version for Elgato Str
 2. Copy the `com.diy.soundboard.sdPlugin` folder to
    `%APPDATA%\HotSpot\StreamDock\plugins\`
 3. Start Stream Dock. The actions are in the **Soundboard** category of the action list.
+
+#### Elgato Stream Deck (beta)
+
+1. Download [com.diy.soundboard.streamDeckPlugin](https://github.com/cherry-terry/ajazz-soundboard/raw/main/elgato/com.diy.soundboard.streamDeckPlugin).
+2. Double-click the file and confirm the installation in the Stream Deck app.
+3. Drag actions from the **Soundboard** category onto your keys, or onto the dials of a Stream Deck +.
+
+Needs Windows and the Stream Deck app 7.1 or newer. Not tested on a real Elgato device yet: if something does not work, please open an issue.
 
 ### 3. Set it up
 
@@ -64,7 +74,7 @@ Works with Ajazz AKP03E and Stream Dock. There is also a [version for Elgato Str
 To check it, open **Sound Recorder** in Windows, choose CABLE Output, record yourself while a sound plays and listen back.
 
 > [!NOTE]
-> While Stream Dock is closed, CABLE Output is silent. Switch the game back to your real microphone if you are not using the plugin.
+> While Stream Dock (or Stream Deck) is closed, CABLE Output is silent. Switch the game back to your real microphone if you are not using the plugin.
 
 ## 🎛️ Actions
 
