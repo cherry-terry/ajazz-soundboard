@@ -11,6 +11,7 @@ Works with Ajazz AKP03E and Stream Dock. There is also a [version for Elgato Str
 [![Download](https://img.shields.io/badge/⬇_Download-ZIP-2ecc71?style=for-the-badge)](https://github.com/cherry-terry/ajazz-soundboard/releases/latest)
 [![Live demo](https://img.shields.io/badge/▶_Live_demo-deck.k10pixel.com-f3fe39?style=for-the-badge)](https://deck.k10pixel.com/?app=soundboard)
 [![Downloads](https://img.shields.io/github/downloads/cherry-terry/ajazz-soundboard/total?style=for-the-badge&label=downloads&color=2ecc71)](https://github.com/cherry-terry/ajazz-soundboard/releases)
+[![Report a problem](https://img.shields.io/badge/Report_a_problem-GitHub-ff6b5e?style=for-the-badge)](https://github.com/cherry-terry/ajazz-soundboard/issues/new)
 
 ![Device](https://img.shields.io/badge/device-Ajazz_AKP03E_%7C_any_Stream_Dock-3ddc84)
 ![Platform](https://img.shields.io/badge/platform-Windows_10%2F11-0078d4)
@@ -64,7 +65,7 @@ Works with Ajazz AKP03E and Stream Dock. There is also a [version for Elgato Str
 2. Double-click the file and confirm the installation in the Stream Deck app.
 3. Drag actions from the **Soundboard** category onto your keys, or onto the dials of a Stream Deck +.
 
-Needs Windows and the Stream Deck app 7.1 or newer. Not tested on a real Elgato device yet: if something does not work, please open an issue.
+Needs Windows and the Stream Deck app 7.1 or newer. Not tested on a real Elgato device yet: if something does not work, please [open an issue](https://github.com/cherry-terry/ajazz-soundboard/issues/new).
 
 **Stream Deck +** shows every dial on the touch strip. Turn a dial to choose a sound or change the volume. Press it, or tap the strip, to play or mute.
 
@@ -132,6 +133,8 @@ sound file ───────┘         └─► your headphones (the sound
 `bin\sbhelper.exe` mixes the two through the standard Windows audio interface (WASAPI). It starts and stops with the plugin and opens your microphone only while VB-CABLE is there. Nothing is recorded or sent over the internet. The plugin does not touch the game and never presses its keys.
 
 ## 🛠️ Troubleshooting
+
+Something does not work, or you have an idea? [Write to me on GitHub](https://github.com/cherry-terry/ajazz-soundboard/issues/new): name your device, the plugin version and what happened.
 
 | Problem | Fix |
 |---|---|
