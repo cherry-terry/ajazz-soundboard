@@ -6,12 +6,13 @@
 
 **Play short sounds into your microphone from your Stream Dock. Applause, an air horn or your own jingle go into any game or voice chat, while your voice keeps working.**
 
-Works with Ajazz AKP03E and Stream Dock. There is also a [version for Elgato Stream Deck](elgato), in beta.
+Made for the Ajazz AKP03E. Also for MiraBox, VSDinside and [Fifine AmpliGame D6](#which-devices-work), which use the same app. There is also a [version for Elgato Stream Deck](elgato), in beta.
 
 [![Download](https://img.shields.io/badge/⬇_Download-ZIP-2ecc71?style=for-the-badge)](https://github.com/cherry-terry/ajazz-soundboard/releases/latest)
 [![Live demo](https://img.shields.io/badge/▶_Live_demo-deck.k10pixel.com-f3fe39?style=for-the-badge)](https://deck.k10pixel.com/?app=soundboard)
 [![Downloads](https://img.shields.io/github/downloads/cherry-terry/ajazz-soundboard/total?style=for-the-badge&label=downloads&color=2ecc71)](https://github.com/cherry-terry/ajazz-soundboard/releases)
 [![Report a problem](https://img.shields.io/badge/Report_a_problem-GitHub-ff6b5e?style=for-the-badge)](https://github.com/cherry-terry/ajazz-soundboard/issues/new)
+[<img src="screenshots/fifine.png" height="28" alt="Fifine AmpliGame D6">](#which-devices-work)
 
 ![Device](https://img.shields.io/badge/device-Ajazz_AKP03E_%7C_any_Stream_Dock-3ddc84)
 ![Platform](https://img.shields.io/badge/platform-Windows_10%2F11-0078d4)
@@ -37,6 +38,25 @@ Works with Ajazz AKP03E and Stream Dock. There is also a [version for Elgato Str
 - 📁 **MP3, WAV and FLAC**, straight from your disk.
 - 🔌 **Finds its way back**: unplug the headset, plug it in again and the sound returns by itself.
 
+## Which devices work
+
+| Device | Knobs | Status |
+|---|---|---|
+| Ajazz AKP03E | 3 | Tested |
+| Other Ajazz, MiraBox and VSDinside devices with the Stream Dock app | depends on the model | Should work, not tested |
+| Fifine AmpliGame D6 with the fifine Control Deck app | none | Should work, not tested |
+| Elgato Stream Deck | only Stream Deck + | [Beta](elgato), not tested on a device |
+
+### No knobs on your device?
+
+Put each sound on its own **Sound** key, and everything else works except two things:
+
+| What you want | With a knob | With keys only |
+|---|---|---|
+| Choose a sound from a list | Turn **Sound Picker** | Not available, use one **Sound** key per sound |
+| Change the volume of the sounds | Turn **Sounds Volume** | Not available |
+| Mute the sounds | Press **Sounds Volume** | Tap **Sounds Volume** |
+
 ## 📦 Installation
 
 ### 1. Install VB-CABLE
@@ -49,7 +69,7 @@ Works with Ajazz AKP03E and Stream Dock. There is also a [version for Elgato Str
 
 ### 2. Install the plugin
 
-#### Ajazz and other Stream Dock devices
+#### Ajazz, MiraBox, VSDinside and Fifine
 
 > [!IMPORTANT]
 > Quit Stream Dock completely, including the tray icon, before copying files.
@@ -58,6 +78,8 @@ Works with Ajazz AKP03E and Stream Dock. There is also a [version for Elgato Str
 2. Copy the `com.diy.soundboard.sdPlugin` folder to
    `%APPDATA%\HotSpot\StreamDock\plugins\`
 3. Start Stream Dock. The actions are in the **Soundboard** category of the action list.
+
+On a Fifine D6 the app is called **fifine Control Deck** (3.10.188 or newer). The folder and the steps are the same.
 
 #### Elgato Stream Deck (beta)
 
