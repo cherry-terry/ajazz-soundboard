@@ -6,7 +6,7 @@
 
 **Play short sounds into your microphone from your Stream Dock. Applause, an air horn or your own jingle go into any game or voice chat, while your voice keeps working.**
 
-Made for the Ajazz AKP03E. Also for MiraBox, VSDinside and [Fifine AmpliGame D6](#which-devices-work), which use the same app. There is also a [version for Elgato Stream Deck](elgato), in beta.
+Made for the Ajazz AKP03E. Also for MiraBox, VSDinside and [Fifine AmpliGame D6](#which-devices-work), which use the same app. There are also versions for [Elgato Stream Deck](elgato) and [Ulanzi decks](ulanzi), both in beta.
 
 [![Download](https://img.shields.io/badge/⬇_Download-ZIP-2ecc71?style=for-the-badge)](https://github.com/cherry-terry/ajazz-soundboard/releases/latest)
 [![Live demo](https://img.shields.io/badge/▶_Live_demo-deck.k10pixel.com-f3fe39?style=for-the-badge)](https://deck.k10pixel.com/?app=soundboard)
@@ -17,6 +17,7 @@ Made for the Ajazz AKP03E. Also for MiraBox, VSDinside and [Fifine AmpliGame D6]
 ![Platform](https://img.shields.io/badge/platform-Windows_10%2F11-0078d4)
 ![Needs](https://img.shields.io/badge/needs-VB--CABLE_(free)-ffd21f)
 [![Elgato](https://img.shields.io/badge/Elgato_Stream_Deck-beta-f3fe39)](elgato)
+[![Ulanzi](https://img.shields.io/badge/Ulanzi-beta-f3fe39)](ulanzi)
 ![License](https://img.shields.io/github/license/cherry-terry/ajazz-soundboard)
 
 <img src="screenshots/keys.png" alt="Soundboard keys on the Ajazz AKP03E: sounds, countdown, stop key, sound picker and volume" width="820">
@@ -45,6 +46,7 @@ Made for the Ajazz AKP03E. Also for MiraBox, VSDinside and [Fifine AmpliGame D6]
 | Other Ajazz, MiraBox and VSDinside devices with the Stream Dock app | depends on the model | Should work, not tested |
 | Fifine AmpliGame D6 with the fifine Control Deck app | none | Should work, not tested |
 | Elgato Stream Deck | only Stream Deck + | [Beta](elgato), not tested on a device |
+| Ulanzi D200, D200H, D200X, Dial | only D200X and Dial | [Beta](ulanzi), not tested on a device |
 
 ### No knobs on your device?
 
@@ -91,6 +93,16 @@ Needs Windows and the Stream Deck app 7.1 or newer. Not tested on a real Elgato 
 **Stream Deck +** shows every dial on the touch strip. Turn a dial to choose a sound or change the volume. Press it, or tap the strip, to play or mute.
 
 <img src="screenshots/elgato-touch-strip.png" alt="Touch strip of Stream Deck +: chosen sound, countdown, volume and mute" width="820">
+
+#### Ulanzi (beta)
+
+1. Download [Soundboard-Ulanzi-beta.zip](https://github.com/cherry-terry/ajazz-soundboard/releases/latest/download/Soundboard-Ulanzi-beta.zip) and unpack it.
+2. Quit Ulanzi Studio completely.
+3. Copy the `com.ulanzi.diysoundboard.ulanziPlugin` folder to
+   `%APPDATA%\Ulanzi\UlanziDeck\Plugins\`
+4. Start Ulanzi Studio and drag actions from the **Soundboard** category onto your keys or dials.
+
+Needs Windows 10 or 11 and Ulanzi Studio. Tested on a simulated Ulanzi Studio only: if something does not work, please [open an issue](https://github.com/cherry-terry/ajazz-soundboard/issues/new) and name your model.
 
 ### 3. Set it up
 

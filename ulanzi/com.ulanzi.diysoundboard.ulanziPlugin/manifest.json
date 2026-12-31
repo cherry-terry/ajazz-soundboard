@@ -1,0 +1,107 @@
+{
+  "UUID": "com.ulanzi.ulanzistudio.diysoundboard",
+  "Name": "Soundboard",
+  "Version": "1.0.0",
+  "Author": "cherry-terry",
+  "Description": "Short sounds in your microphone, together with your voice, in any game or chat. Mixes your real microphone with the sounds and sends both to the free VB-CABLE virtual microphone. Beta for Ulanzi decks.",
+  "Icon": "static/plugin.png",
+  "Category": "Soundboard",
+  "CategoryIcon": "static/plugin.png",
+  "CodePath": "plugin/index.js",
+  "Type": "JavaScript",
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Actions": [
+    {
+      "Name": "Sound",
+      "UUID": "com.ulanzi.ulanzistudio.diysoundboard.sound",
+      "Icon": "static/list-sound.png",
+      "Tooltip": "Play a sound into your microphone; hold to hear it alone",
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "state": 0,
+      "States": [
+        {
+          "Name": "Sound",
+          "Image": "static/sound.png"
+        }
+      ],
+      "SupportedInMultiActions": true,
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "Devices": []
+    },
+    {
+      "Name": "Stop All",
+      "UUID": "com.ulanzi.ulanzistudio.diysoundboard.stopall",
+      "Icon": "static/list-stopall.png",
+      "Tooltip": "Stop the sound that plays",
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "state": 0,
+      "States": [
+        {
+          "Name": "Stop All",
+          "Image": "static/stopall.png"
+        }
+      ],
+      "SupportedInMultiActions": true,
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "Devices": []
+    },
+    {
+      "Name": "Sound Picker",
+      "UUID": "com.ulanzi.ulanzistudio.diysoundboard.picker",
+      "Icon": "static/list-picker.png",
+      "Tooltip": "Dial: turn to choose a sound, press to play it",
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "state": 0,
+      "States": [
+        {
+          "Name": "Sound Picker",
+          "Image": "static/picker.png"
+        }
+      ],
+      "SupportedInMultiActions": false,
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Encoder"
+      ],
+      "Devices": [],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "Sounds Volume",
+      "UUID": "com.ulanzi.ulanzistudio.diysoundboard.volume",
+      "Icon": "static/list-volume.png",
+      "Tooltip": "Volume of the sounds, for others or for you. Dial: turn to change, press to mute",
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "state": 0,
+      "States": [
+        {
+          "Name": "Sounds Volume",
+          "Image": "static/volume.png"
+        }
+      ],
+      "SupportedInMultiActions": true,
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Devices": [],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    }
+  ]
+}
