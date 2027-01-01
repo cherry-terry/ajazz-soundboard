@@ -6,7 +6,7 @@
 
 **Play short sounds into your microphone from your Stream Dock. Applause, an air horn or your own jingle go into any game or voice chat, while your voice keeps working.**
 
-Made for the Ajazz AKP03E. Also for MiraBox, VSDinside and [Fifine AmpliGame D6](#which-devices-work), which use the same app. There are also versions for [Elgato Stream Deck](elgato) and [Ulanzi decks](ulanzi), both in beta.
+Made for the Ajazz AKP03E. Also for MiraBox, VSDinside and [Fifine AmpliGame D6](#which-devices-work), which use the same app. There are also versions for [Elgato Stream Deck](elgato) and, in beta, for [Ulanzi decks](ulanzi).
 
 [![Download](https://img.shields.io/badge/⬇_Download-ZIP-2ecc71?style=for-the-badge)](https://github.com/cherry-terry/ajazz-soundboard/releases/latest)
 [![Live demo](https://img.shields.io/badge/▶_Live_demo-deck.k10pixel.com-f3fe39?style=for-the-badge)](https://deck.k10pixel.com/?app=soundboard)
@@ -16,7 +16,7 @@ Made for the Ajazz AKP03E. Also for MiraBox, VSDinside and [Fifine AmpliGame D6]
 ![Device](https://img.shields.io/badge/device-Ajazz_AKP03E_%7C_any_Stream_Dock-3ddc84)
 ![Platform](https://img.shields.io/badge/platform-Windows_10%2F11-0078d4)
 ![Needs](https://img.shields.io/badge/needs-VB--CABLE_(free)-ffd21f)
-[![Elgato](https://img.shields.io/badge/Elgato_Stream_Deck-beta-f3fe39)](elgato)
+[![Elgato](https://img.shields.io/badge/Elgato_Stream_Deck-supported-3ddc84)](elgato)
 [![Ulanzi](https://img.shields.io/badge/Ulanzi-beta-f3fe39)](ulanzi)
 ![License](https://img.shields.io/github/license/cherry-terry/ajazz-soundboard)
 
@@ -45,7 +45,7 @@ Made for the Ajazz AKP03E. Also for MiraBox, VSDinside and [Fifine AmpliGame D6]
 | Ajazz AKP03E | 3 | Tested |
 | Other Ajazz, MiraBox and VSDinside devices with the Stream Dock app | depends on the model | Should work, not tested |
 | Fifine AmpliGame D6 with the fifine Control Deck app | none | Should work, not tested |
-| Elgato Stream Deck | only Stream Deck + | [Beta](elgato), not tested on a device |
+| Elgato Stream Deck | only Stream Deck + | [Works](elgato), tested with Stream Deck Mobile |
 | Ulanzi D200, D200H, D200X, Dial | only D200X and Dial | [Beta](ulanzi), not tested on a device |
 
 ### No knobs on your device?
@@ -82,13 +82,13 @@ Put each sound on its own **Sound** key, and everything else works except two th
 
 On a Fifine D6 the app is called **fifine Control Deck** (3.10.188 or newer). The folder and the steps are the same.
 
-#### Elgato Stream Deck (beta)
+#### Elgato Stream Deck
 
 1. Download [com.diy.soundboard.streamDeckPlugin](https://github.com/cherry-terry/ajazz-soundboard/releases/latest/download/com.diy.soundboard.streamDeckPlugin).
 2. Double-click the file and confirm the installation in the Stream Deck app.
 3. Drag actions from the **Soundboard** category onto your keys, or onto the dials of a Stream Deck +.
 
-Needs Windows and the Stream Deck app 7.1 or newer. Not tested on a real Elgato device yet: if something does not work, please [open an issue](https://github.com/cherry-terry/ajazz-soundboard/issues/new).
+Needs Windows and the Stream Deck app 7.1 or newer. If something does not work, please [open an issue](https://github.com/cherry-terry/ajazz-soundboard/issues/new).
 
 **Stream Deck +** shows every dial on the touch strip. Turn a dial to choose a sound or change the volume. Press it, or tap the strip, to play or mute.
 
